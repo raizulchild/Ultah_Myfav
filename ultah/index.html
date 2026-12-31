@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Ulang Tahun yang ke-19 ✨</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Great Vibes, Playfair Display, & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================================
+           VARIABEL TEMA (Pink, Biru, Aesthetic) & MODE GELAP/TERANG
+           ========================================================= */
+        :root {
+            --font-script: 'Great Vibes', cursive;
+            --font-serif: 'Playfair Display', serif;
+            --font-sans: 'Plus Jakarta Sans', sans-serif;
+
+            /* Default: Dark Mode + Tema Pink */
+            --bg-top: #140814;
+            --bg-mid: #240f24;
+            --bg-bottom: #38122f;
+            --text-main: #fdf2f8;
+            --text-muted: rgba(253, 242, 248, 0.78);
+            --accent: #f472b6;
+            --accent-strong: #ec4899;
+            --accent-glow: rgba(244, 114, 182, 0.45);
+            --card-bg: rgba(28, 12, 28, 0.56);
+            --card-border: rgba(244, 114, 182, 0.28);
+            --btn-text: #ffffff;
+        }
+
+        /* Tema Pink - Light Mode */
+        body.theme-pink.mode-light {
+            --bg-top: #fff1f5;
+            --bg-mid: #ffe4ec;
+            --bg-bottom: #fecdd8;
+            --text-main: #4a0d27;
+            --text-muted: rgba(74, 13, 39, 0.75);
+            --accent: #db2777;
+            --accent-strong: #be185d;
+            --accent-glow: rgba(219, 39, 119, 0.3);
+            --card-bg: rgba(255, 255, 255, 0.68);
+            --card-border: rgba(219, 39, 119, 0.25);
+        }
+
+        /* Tema Biru - Dark Mode */
+        body.theme-blue {
+            --bg-top: #070d1c;
+            --bg-mid: #0f1d38;
+            --bg-bottom: #172e54;
+            --text-main: #eff6ff;
+            --text-muted: rgba(239, 246, 255, 0.78);
+            --accent: #60a5fa;
+            --accent-strong: #3b82f6;
+            --accent-glow: rgba(96, 165, 250, 0.45);
+            --card-bg: rgba(12, 24, 48, 0.58);
+            --card-border: rgba(96, 165, 250, 0.28);
+        }
+
+        /* Tema Biru - Light Mode */
+        body.theme-blue.mode-light {
+            --bg-top: #f0f7ff;
+            --bg-mid: #e0effe;
+            --bg-bottom: #c6e2fd;
+            --text-main: #0c2340;
+            --text-muted: rgba(12, 35, 64, 0.75);
+            --accent: #2563eb;
+            --accent-strong: #1d4ed8;
+            --accent-glow: rgba(37, 99, 235, 0.28);
+            --card-bg: rgba(255, 255, 255, 0.7);
+            --card-border: rgba(37, 99, 235, 0.24);
+        }
+
+        /* Tema Aesthetic - Dark Mode */
+        body.theme-aesthetic {
+            --bg-top: #141219;
+            --bg-mid: #231e2a;
+            --bg-bottom: #332a36;
+            --text-main: #faf5ef;
+            --text-muted: rgba(250, 245, 239, 0.78);
+            --accent: #d8b4fe;
+            --accent-strong: #c084fc;
+            --accent-glow: rgba(216, 180, 254, 0.4);
+            --card-bg: rgba(32, 27, 38, 0.58);
+            --card-border: rgba(233, 213, 255, 0.26);
+        }
+
+        /* Tema Aesthetic - Light Mode */
+        body.theme-aesthetic.mode-light {
+            --bg-top: #fdfaf5;
+            --bg-mid: #f5eee4;
+            --bg-bottom: #eae0d5;
+            --text-main: #332930;
+            --text-muted: rgba(51, 41, 48, 0.75);
+            --accent: #8b5cf6;
+            --accent-strong: #7c3aed;
+            --accent-glow: rgba(139, 92, 246, 0.28);
+            --card-bg: rgba(255, 253, 250, 0.72);
+            --card-border: rgba(139, 92, 246, 0.22);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: var(--font-sans);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 55%, var(--bg-bottom) 100%);
+            transition: background 0.8s ease, color 0.5s ease;
+        }
+
+        /* Canvas Bunga & Petasan di Background */
+        #flowerCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        #fireworkCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 15;
+            pointer-events: none;
+        }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25), 0 0 30px var(--accent-glow);
+            transition: background 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease;
+        }
+
+        .font-script {
+            font-family: var(--font-script);
+        }
+
+        .font-serif {
+            font-family: var(--font-serif);
+        }
+
+        /* Tombol Utama */
+        .btn-accent {
+            background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+            color: var(--btn-text);
+            box-shadow: 0 10px 25px var(--accent-glow);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+        }
+        .btn-accent:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 14px 30px var(--accent-glow);
+        }
+        .btn-accent:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        /* Transisi antar Stage */
+        .stage {
+            display: none;
+            opacity: 0;
+            transform: translateY(20px) scale(0.98);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .stage.active {
+            display: flex;
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            animation: stageEnter 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes stageEnter {
+            from {
+                opacity: 0;
+                transform: translateY(24px) scale(0.97);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Animasi Kado (Gift Box) */
+        .gift-wrapper {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            margin: 0 auto;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        .gift-wrapper:hover:not(.opened) {
+            transform: scale(1.06);
+        }
+        .gift-wobble {
+            animation: wobble 2.2s ease-in-out infinite;
+        }
+        @keyframes wobble {
+            0%, 100% { transform: rotate(0deg) translateY(0); }
+            15% { transform: rotate(-4deg) translateY(-4px); }
+            30% { transform: rotate(4deg) translateY(-2px); }
+            45% { transform: rotate(-2deg) translateY(0); }
+            60% { transform: rotate(0deg); }
+        }
+
+        .gift-lid {
+            transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.7s ease;
+            transform-origin: center bottom;
+        }
+        .gift-wrapper.opened .gift-lid {
+            transform: translateY(-95px) rotate(-18deg) scale(0.9);
+            opacity: 0;
+        }
+        .gift-wrapper.opened .gift-body {
+            animation: bodyPop 0.5s ease;
+        }
+        @keyframes bodyPop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.08, 0.92); }
+            100% { transform: scale(1); }
+        }
+
+        /* Glow teks ucapan */
+        .glow-text {
+            text-shadow: 0 0 22px var(--accent-glow), 0 0 40px var(--accent-glow);
+        }
+
+        /* Polaroid Card */
+        .polaroid {
+            background: rgba(255, 255, 255, 0.94);
+            color: #27272a;
+            padding: 10px 10px 20px 10px;
+            border-radius: 14px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+        }
+        .polaroid:hover {
+            transform: translateY(-6px) rotate(0deg) scale(1.03) !important;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+            z-index: 10;
+        }
+
+        /* Indikator Musik */
+        .music-bars {
+            display: inline-flex;
+            align-items: flex-end;
+            gap: 2px;
+            height: 14px;
+        }
+        .music-bar {
+            width: 3px;
+            background: currentColor;
+            border-radius: 99px;
+            height: 4px;
+            transition: height 0.2s ease;
+        }
+        .playing .music-bar:nth-child(1) { animation: barBounce 0.7s infinite ease-in-out; }
+        .playing .music-bar:nth-child(2) { animation: barBounce 0.7s 0.2s infinite ease-in-out; }
+        .playing .music-bar:nth-child(3) { animation: barBounce 0.7s 0.4s infinite ease-in-out; }
+        @keyframes barBounce {
+            0%, 100% { height: 4px; }
+            50% { height: 14px; }
+        }
+
+        /* Kursor berkedip lembut untuk animasi mesin ketik (typewriter) */
+        .typewriter-cursor {
+            display: inline-block;
+            width: 2.5px;
+            height: 1.15em;
+            margin-left: 3px;
+            vertical-align: -0.15em;
+            border-radius: 99px;
+            background-color: var(--accent);
+            animation: softBlink 0.9s ease-in-out infinite;
+        }
+        @keyframes softBlink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.12; }
+        }
+    </style>
+</head>
+<body class="theme-pink">
+
+    <!-- Audio Latar Belakang (Pastikan file ssstik.io_1798078780323.mp3 ada di folder yang sama dengan file HTML ini) -->
+    <audio id="bgMusic" loop preload="auto"><source src="ssstik.io_1798078780323.mp3" type="audio/mpeg"></audio>
+
+    <!-- Input tersembunyi untuk memilih file lagu lokal langsung dari browser -->
+    <input type="file" id="audioFilePicker" accept="audio/*" class="hidden">
+
+    <!-- Canvas Background Bunga Mekar -->
+    <canvas id="flowerCanvas"></canvas>
+    <!-- Canvas Petasan / Fireworks -->
+    <canvas id="fireworkCanvas"></canvas>
+
+    <!-- Bar Kontrol Tema, Mode Gelap/Terang, & Musik (Melayang di Pojok Atas) -->
+    <header class="fixed top-3 left-0 right-0 z-40 px-3 sm:px-6 flex justify-center sm:justify-end pointer-events-none">
+        <div class="glass-card pointer-events-auto rounded-full px-2.5 sm:px-3.5 py-1.5 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2.5 text-xs font-medium">
+            <!-- Pilihan 3 Tema Warna -->
+            <div class="flex items-center gap-1" title="Pilih Tema Warna">
+                <button type="button" onclick="setTheme('pink')" data-theme-btn="pink"
+                    class="px-2.5 py-1 rounded-full transition cursor-pointer bg-pink-500/80 text-white shadow-sm">
+                    Pink
+                </button>
+                <button type="button" onclick="setTheme('blue')" data-theme-btn="blue"
+                    class="px-2.5 py-1 rounded-full transition cursor-pointer opacity-75 hover:opacity-100">
+                    Biru
+                </button>
+                <button type="button" onclick="setTheme('aesthetic')" data-theme-btn="aesthetic"
+                    class="px-2.5 py-1 rounded-full transition cursor-pointer opacity-75 hover:opacity-100">
+                    Aesthetic
+                </button>
+            </div>
+
+            <span class="h-4 w-px bg-current opacity-20"></span>
+
+            <!-- Tombol Gelap / Terang -->
+            <button type="button" id="modeToggleBtn" onclick="toggleMode()"
+                class="p-1.5 rounded-full hover:bg-white/15 transition cursor-pointer flex items-center justify-center"
+                title="Ubah Latar Gelap / Terang" aria-label="Ubah Latar Gelap atau Terang">
+                <svg id="modeIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                </svg>
+            </button>
+
+            <!-- Tombol Musik Play / Pause -->
+            <button type="button" id="musicToggleBtn" onclick="toggleMusic()"
+                class="px-2.5 py-1 rounded-full hover:bg-white/15 transition cursor-pointer flex items-center gap-1.5"
+                title="Putar / Jeda Musik Romantis">
+                <span id="musicBars" class="music-bars">
+                    <span class="music-bar"></span>
+                    <span class="music-bar"></span>
+                    <span class="music-bar"></span>
+                </span>
+                <span id="musicLabel" class="hidden sm:inline">Musik</span>
+            </button>
+
+            <!-- Tombol Pilih Lagu dari Perangkat (berguna saat dibuka di Preview) -->
+            <button type="button" onclick="document.getElementById('audioFilePicker').click()"
+                class="px-2.5 py-1 rounded-full hover:bg-white/15 border border-current/20 transition cursor-pointer flex items-center gap-1"
+                title="Pilih file MP3 langsung dari perangkat">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/>
+                </svg>
+                <span class="hidden md:inline">Pilih Lagu</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Kontainer Utama -->
+    <main class="relative z-20 min-h-screen flex items-center justify-center px-4 py-24">
+
+        <!-- =====================================================
+             STAGE 1: SAMBUTAN AWAL ("Haloo")
+             ===================================================== -->
+        <section id="stage1" class="stage active flex-col items-center text-center w-full max-w-md">
+            <div class="glass-card rounded-3xl p-8 sm:p-10 w-full">
+                <p class="text-xs uppercase tracking-[0.25em] opacity-75 mb-3">Aku Ada Sebuah Kejutan Kecil</p>
+                <h1 class="font-script text-6xl sm:text-7xl mb-3 glow-text" style="color: var(--accent);">
+                    Haloo SiiSii✨
+                </h1>
+                <p class="text-sm sm:text-base mb-8 leading-relaxed" style="color: var(--text-muted);" id="welcomeSubtitle">
+                    Ada sesuatu yang spesial yang ingin aku sampaikan di hari bahagiamu. Sudah siap membukanya?
+                </p>
+                <button type="button" onclick="startExperience()"
+                    class="btn-accent px-8 py-3.5 rounded-full font-semibold text-sm sm:text-base cursor-pointer inline-flex items-center gap-2">
+                    <span>Lanjut</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             STAGE 2: KADO, PETASAN & UCAPAN KE-19
+             ===================================================== -->
+        <section id="stage2" class="stage flex-col items-center text-center w-full max-w-xl">
+            <div class="glass-card rounded-3xl p-7 sm:p-10 w-full">
+                <p id="giftHint" class="text-xs sm:text-sm uppercase tracking-[0.2em] opacity-80 mb-5">
+                    Klik kado di bawah untuk membukanya 🎁
+                </p>
+
+                <!-- Animasi Kotak Kado SVG -->
+                <div id="giftBox" class="gift-wrapper gift-wobble mb-6" onclick="openGift()">
+                    <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-2xl">
+                        <!-- Badan Kado -->
+                        <g class="gift-body">
+                            <rect x="35" y="88" width="130" height="92" rx="12" fill="var(--accent-strong)"/>
+                            <rect x="88" y="88" width="24" height="92" fill="#fde68a"/>
+                            <rect x="35" y="88" width="130" height="12" fill="rgba(0,0,0,0.12)"/>
+                        </g>
+                        <!-- Tutup Kado -->
+                        <g class="gift-lid">
+                            <path d="M100 58 C78 24, 38 36, 62 60 C72 68, 92 64, 100 58 Z" fill="#fde68a"/>
+                            <path d="M100 58 C122 24, 162 36, 138 60 C128 68, 108 64, 100 58 Z" fill="#fcd34d"/>
+                            <circle cx="100" cy="58" r="10" fill="#fbbf24"/>
+                            <rect x="26" y="58" width="148" height="32" rx="8" fill="var(--accent)"/>
+                            <rect x="88" y="58" width="24" height="32" fill="#fde68a"/>
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- Ucapan yang muncul setelah kado dibuka -->
+                <div id="birthdayReveal" class="hidden flex-col items-center">
+                    <h2 class="font-script text-4xl sm:text-6xl leading-tight mb-2 glow-text" style="color: var(--accent);">
+                        Selamat Ulang Tahun SiiSii
+                    </h2>
+                    <p id="birthdayAgeText" class="font-serif text-xl sm:text-3xl font-bold mb-3">
+                        yang ke - 19 tahun
+                    </p>
+                    <p class="text-sm sm:text-base mb-7 max-w-md" style="color: var(--text-muted);" id="birthdayNameText">
+                        Semoga siisii selalu diberikan kemudahan setiap langkahnya, selalu dipenuhi dengan kebahagiaan, dan semoga tercapai apa yang selalu siisii impikann yahh!!
+                    </p>
+                    <button type="button" onclick="goToStage(3)"
+                        class="btn-accent px-8 py-3 rounded-full font-semibold text-sm sm:text-base cursor-pointer inline-flex items-center gap-2">
+                        <span>Lanjut</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             STAGE 3: PESAN ROMANTIS (ANIMASI MESIN KETIK LEMBUT)
+             ===================================================== -->
+        <section id="stage3" class="stage flex-col items-center text-center w-full max-w-xl">
+            <div class="glass-card rounded-3xl p-7 sm:p-10 w-full">
+                <span class="inline-block text-[11px] uppercase tracking-[0.22em] px-3 py-1 rounded-full mb-5"
+                    style="background: rgba(255,255,255,0.12); color: var(--accent);">
+                    Pesan Untuk SiiSii 💌
+                </span>
+
+                <div class="min-h-[150px] sm:min-h-[165px] flex items-center justify-center mb-4 px-2 cursor-pointer"
+                    onclick="skipTyping()" title="Klik untuk langsung menampilkan seluruh pesan">
+                    <p class="font-serif text-lg sm:text-2xl leading-relaxed font-medium tracking-wide">
+                        <span id="typewriterText"></span><span id="typewriterCursor" class="typewriter-cursor"></span>
+                    </p>
+                </div>
+
+                <!-- Tombol Lewati Ketikan -->
+                <div class="mb-5">
+                    <button type="button" id="skipTypingBtn" onclick="skipTyping()"
+                        class="text-[11px] uppercase tracking-wider opacity-60 hover:opacity-100 transition cursor-pointer underline underline-offset-4">
+                        Lewati ketikan
+                    </button>
+                </div>
+
+                <!-- Indikator Baris Pesan -->
+                <div id="msgDots" class="flex justify-center gap-2 mb-7"></div>
+
+                <div class="flex flex-wrap justify-center gap-3">
+                    <button type="button" id="nextMsgBtn" onclick="nextRomanticMessage()"
+                        class="px-6 py-2.5 rounded-full text-sm font-semibold border transition cursor-pointer hover:bg-white/10"
+                        style="border-color: var(--card-border);">
+                        Pesan Berikutnya
+                    </button>
+                    <button type="button" id="toPhotosBtn" onclick="goToStage(4)"
+                        class="btn-accent px-8 py-2.5 rounded-full text-sm font-semibold cursor-pointer inline-flex items-center gap-2">
+                        <span>Lanjut</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             STAGE 4: GALERI FOTO KENANGAN (Polaroid)
+             ===================================================== -->
+        <section id="stage4" class="stage flex-col items-center text-center w-full max-w-4xl">
+            <div class="glass-card rounded-3xl p-6 sm:p-9 w-full">
+                <h2 class="font-script text-4xl sm:text-5xl mb-1 glow-text" style="color: var(--accent);">
+                    Momen & Kenangan
+                </h2>
+                <p class="text-xs sm:text-sm mb-7" style="color: var(--text-muted);">
+                    (Foto ini adalah album kita dan semoga  <code class="px-1.5 py-0.5 rounded bg-black/20">SiiSii</code>Suka)
+                </p>
+
+                <!-- Grid Foto Polaroid -->
+                <div id="photoGrid" class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-5 mb-8">
+                    <!-- Diisi otomatis oleh JavaScript dari CONFIG.photos -->
+                </div>
+
+                <button type="button" onclick="goToStage(5)"
+                    class="btn-accent px-8 py-3 rounded-full font-semibold text-sm sm:text-base cursor-pointer inline-flex items-center gap-2">
+                    <span>Lanjut ke Kado Spesial</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             STAGE 5: KADO SPESIAL BERUPA LINK
+             ===================================================== -->
+        <section id="stage5" class="stage flex-col items-center text-center w-full max-w-md">
+            <div class="glass-card rounded-3xl p-8 sm:p-10 w-full">
+                <div class="w-16 h-16 mx-auto mb-4 rounded-2xl flex items-center justify-center shadow-lg"
+                    style="background: linear-gradient(135deg, var(--accent), var(--accent-strong)); color: #fff;">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/>
+                    </svg>
+                </div>
+
+                <h2 class="font-script text-4xl sm:text-5xl mb-2 glow-text" style="color: var(--accent);">
+                    Kado Spesial Untukmu
+                </h2>
+                <p class="text-sm leading-relaxed mb-6" style="color: var(--text-muted);" id="giftLinkDesc">
+                    Ini ada sedikit kado spesial yang sudah aku siapkan buat kamu. Klik tombol di bawah untuk membukanya ya!
+                </p>
+
+                <!-- Tombol Link Kado -->
+                <a id="giftLinkBtn" href="https://example.com" target="_blank" rel="noopener noreferrer"
+                    class="btn-accent w-full py-3.5 px-6 rounded-full font-semibold text-sm sm:text-base inline-flex items-center justify-center gap-2 mb-4">
+                    <span id="giftLinkLabel">Buka Kado Spesial 🎁</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                    </svg>
+                </a>
+
+                <p class="text-[11px] opacity-60 mb-6">
+                    Maaff kalo kesannya terlihat sederhana <code>Dan Selamat Ulang Tahun SiiSiii</code> Semoga sukaaa..
+                </p>
+
+                <button type="button" onclick="restartExperience()"
+                    class="text-xs underline underline-offset-4 opacity-75 hover:opacity-100 transition cursor-pointer">
+                    Ulangi dari awal
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =========================================================
+         SCRIPT UTAMA
+         Edit bagian CONFIG di bawah ini di Visual Studio Code!
+         ========================================================= -->
+    <script>
+        /* =========================================================
+           1. KONFIGURASI UTAMA (MUDAH DIEDIT DI VISUAL STUDIO CODE)
+           ========================================================= */
+        const CONFIG = {
+            // Nama yang berulang tahun
+            recipientName: "SiiSii yang Spesial",
+
+            // Usia ulang tahun
+            age: 19,
+
+            // File musik MP3 lokal (letakkan file ini di folder yang sama dengan file HTML)
+            // Jika file belum ditemukan, otomatis memakai melodi piano romantis bawaan
+            musicFile: "ssstik.io_1798078780323.mp3",
+
+            // Daftar kalimat romantis untuk Stage 3 (Animasi Mesin Ketik Lembut)
+            messages: [
+                "Di usia yang sekarang, terima kasih sudah tumbuh menjadi pribadi yang begitu hangat dan mengagumkan.",
+                "Semoga senyummu selalu punya alasan untuk mekar seindah bunga-bunga di setiap harinya molangg.",
+                "Jangan takut melangkah lebih jauh, karena semua butuh proses yang panjang, dan teruslah mencoba. Okeeii.",
+                "Selamat Ulang Tahun Yahh!!...... Maaf jika molangg memberikan ini (sederhana) semoga siisii sukaa. Jika tidak ada siapa-siapa yang mendengarkan siisii, ada molangg yang selalu siapp mendengarkan siisii. Terima kasihh siisii I LOVE YOUU ❤️❤️❤️"
+            ],
+
+            // Daftar foto kenangan untuk Stage 4 (ganti URL dengan foto kamu sendiri)
+            photos: [
+                {
+                    url: "IMG-20260413-WA0141.jpg",
+                    caption: "Aku dan Kamu di waktu seragam inii"
+                },
+                {
+                    url: "IMG-20251023-WA0054.jpg",
+                    caption: "Masih ingat dulu kita janjian setiap mau fotbar"
+                },
+                {
+                    url: "IMG-20250909-WA0032.jpg",
+                    caption: "Dan inii foto pertama kita dan yapss kita sama-sama sukaa"
+                },
+                {
+                    url: "IMG-20251114-WA0002.jpg",
+                    caption: "Aku, kamu, dan hujannya malang. Berlarian sampai kita di lirik teruss"
+                }
+            ],
+
+            // Kado berupa Link (Stage 5)
+            giftLink: "https://raizulchild.github.io/Supprise/",
+            giftLabel: "Buka Kado Spesial 🎁",
+            giftDescription: "Ini ada sedikit kado spesial yang sudah aku siapkan buat kamu. Klik tombol di bawah untuk membukanya ya!"
+        };
+
+        /* =========================================================
+           2. INISIALISASI KONTEN DARI CONFIG
+           ========================================================= */
+        document.getElementById("birthdayAgeText").textContent = `yang ke - ${CONFIG.age} tahun`;
+        document.getElementById("birthdayNameText").textContent =
+            `Untuk ${CONFIG.recipientName} — semoga setiap langkahmu dipenuhi kebahagiaan, cinta, dan hal-hal indah yang selalu kamu impikan.`;
+        document.getElementById("giftLinkBtn").href = CONFIG.giftLink;
+        document.getElementById("giftLinkLabel").textContent = CONFIG.giftLabel;
+        document.getElementById("giftLinkDesc").textContent = CONFIG.giftDescription;
+
+        // Render Foto Polaroid
+        const photoGrid = document.getElementById("photoGrid");
+        const tilts = ["-3deg", "2.5deg", "-2deg", "3deg"];
+        photoGrid.innerHTML = CONFIG.photos.map((photo, idx) => `
+            <div class="polaroid" style="transform: rotate(${tilts[idx % tilts.length]});">
+                <div class="w-full aspect-[4/5] overflow-hidden rounded-lg bg-zinc-200 mb-2.5">
+                    <img src="${photo.url}" alt="${photo.caption}" loading="lazy"
+                        class="w-full h-full object-cover"
+                        onerror="this.onerror=null;this.src='https://placehold.co/400x500/f472b6/ffffff?text=Foto+${idx + 1}';">
+                </div>
+                <p class="font-serif text-xs sm:text-sm font-semibold text-zinc-700">${photo.caption}</p>
+            </div>
+        `).join("");
+
+        /* =========================================================
+           3. KONTROL TEMA (Pink / Biru / Aesthetic) & GELAP / TERANG
+           ========================================================= */
+        let currentTheme = "pink";
+        let isLightMode = false;
+
+        const flowerPalettes = {
+            pink: {
+                dark: ["#f472b6", "#fb7185", "#f9a8d4", "#fda4af", "#e879f9"],
+                light: ["#ec4899", "#e11d48", "#db2777", "#f43f5e", "#d946ef"],
+                stem: "#4ade80",
+                center: "#fde047"
+            },
+            blue: {
+                dark: ["#60a5fa", "#38bdf8", "#818cf8", "#93c5fd", "#a5b4fc"],
+                light: ["#2563eb", "#0284c7", "#4f46e5", "#3b82f6", "#0ea5e9"],
+                stem: "#34d399",
+                center: "#fef08a"
+            },
+            aesthetic: {
+                dark: ["#e9d5ff", "#f5d0fe", "#fde68a", "#fecdd3", "#c4b5fd"],
+                light: ["#a855f7", "#d946ef", "#d97706", "#e11d48", "#8b5cf6"],
+                stem: "#86efac",
+                center: "#fbbf24"
+            }
+        };
+
+        function setTheme(theme) {
+            currentTheme = theme;
+            document.body.classList.remove("theme-pink", "theme-blue", "theme-aesthetic");
+            document.body.classList.add(`theme-${theme}`);
+
+            document.querySelectorAll("[data-theme-btn]").forEach(btn => {
+                const isActive = btn.getAttribute("data-theme-btn") === theme;
+                btn.className = isActive
+                    ? "px-2.5 py-1 rounded-full transition cursor-pointer text-white shadow-sm"
+                    : "px-2.5 py-1 rounded-full transition cursor-pointer opacity-75 hover:opacity-100";
+                if (isActive) {
+                    btn.style.background = theme === "pink" ? "#ec4899" : theme === "blue" ? "#3b82f6" : "#a855f7";
+                } else {
+                    btn.style.background = "transparent";
+                }
+            });
+
+            updateFlowerColors();
+        }
+
+        function toggleMode() {
+            isLightMode = !isLightMode;
+            document.body.classList.toggle("mode-light", isLightMode);
+
+            const icon = document.getElementById("modeIcon");
+            if (isLightMode) {
+                icon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>`;
+            } else {
+                icon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>`;
+            }
+            updateFlowerColors();
+        }
+
+        /* =========================================================
+           4. MUSIK ROMANTIS (MP3 + PILIH LAGU + FALLBACK PIANO)
+           ========================================================= */
+        const bgMusicEl = document.getElementById("bgMusic");
+        const audioFilePicker = document.getElementById("audioFilePicker");
+
+        // Pastikan source audio mengikuti CONFIG.musicFile
+        bgMusicEl.src = CONFIG.musicFile;
+
+        let isMusicPlaying = false;
+        let hasCustomUploadedAudio = false;
+        let audioCtx = null;
+        let synthInterval = null;
+
+        // Melodi piano romantis lembut sebagai fallback jika MP3 belum tersedia
+        const romanticNotes = [
+            261.63, 329.63, 392.00, 523.25, 493.88, 392.00,
+            220.00, 261.63, 329.63, 440.00, 392.00, 329.63,
+            174.61, 220.00, 261.63, 349.23, 329.63, 261.63,
+            196.00, 246.94, 293.66, 392.00, 349.23, 293.66
+        ];
+        let noteIdx = 0;
+
+        function playSynthNote(freq) {
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioCtx.state === "suspended") {
+                    audioCtx.resume();
+                }
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = "sine";
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+                gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.08, audioCtx.currentTime + 0.08);
+                gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.8);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 1.9);
+            } catch (e) {
+                console.warn("Web Audio API tidak tersedia:", e);
+            }
+        }
+
+        function startSynthMusic() {
+            if (synthInterval) return;
+            playSynthNote(romanticNotes[noteIdx % romanticNotes.length]);
+            noteIdx++;
+            synthInterval = setInterval(() => {
+                playSynthNote(romanticNotes[noteIdx % romanticNotes.length]);
+                noteIdx++;
+            }, 680);
+        }
+
+        function stopSynthMusic() {
+            if (synthInterval) {
+                clearInterval(synthInterval);
+                synthInterval = null;
+            }
+        }
+
+        function updateMusicUI() {
+            const bars = document.getElementById("musicBars");
+            const label = document.getElementById("musicLabel");
+            if (isMusicPlaying) {
+                bars.classList.add("playing");
+                label.textContent = "Pause";
+            } else {
+                bars.classList.remove("playing");
+                label.textContent = "Musik";
+            }
+        }
+
+        function playMusic() {
+            if (isMusicPlaying) return;
+            isMusicPlaying = true;
+            updateMusicUI();
+
+            bgMusicEl.volume = 0.6;
+            const playPromise = bgMusicEl.play();
+            if (playPromise !== undefined) {
+                playPromise.then(() => {
+                    stopSynthMusic();
+                }).catch(() => {
+                    // Jika file MP3 gagal dimuat dan user belum memilih file manual, pakai piano fallback
+                    if (!hasCustomUploadedAudio) {
+                        startSynthMusic();
+                    }
+                });
+            }
+        }
+
+        function pauseMusic() {
+            isMusicPlaying = false;
+            updateMusicUI();
+            bgMusicEl.pause();
+            stopSynthMusic();
+        }
+
+        function toggleMusic() {
+            if (isMusicPlaying) pauseMusic();
+            else playMusic();
+        }
+
+        // Tangani pemilihan file audio lokal langsung dari browser ("Pilih Lagu")
+        audioFilePicker.addEventListener("change", (event) => {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+
+            const objectUrl = URL.createObjectURL(file);
+            hasCustomUploadedAudio = true;
+            stopSynthMusic();
+            bgMusicEl.src = objectUrl;
+            bgMusicEl.load();
+            isMusicPlaying = false;
+            playMusic();
+        });
+
+        /* =========================================================
+           5. NAVIGASI STAGE & INTERAKSI
+           ========================================================= */
+        let currentStage = 1;
+
+        function goToStage(num) {
+            document.querySelectorAll(".stage").forEach(el => el.classList.remove("active"));
+            const target = document.getElementById(`stage${num}`);
+            if (target) {
+                target.classList.add("active");
+                currentStage = num;
+            }
+
+            if (num === 3) {
+                currentMsgIndex = 0;
+                renderMessageDots();
+                typeMessage(CONFIG.messages[0]);
+            }
+            if (num === 5) {
+                launchFireworkBurst(window.innerWidth * 0.3, window.innerHeight * 0.35);
+                setTimeout(() => launchFireworkBurst(window.innerWidth * 0.7, window.innerHeight * 0.3), 350);
+            }
+        }
+
+        function startExperience() {
+            playMusic();
+            goToStage(2);
+        }
+
+        function restartExperience() {
+            giftOpened = false;
+            const box = document.getElementById("giftBox");
+            box.classList.remove("opened");
+            box.classList.add("gift-wobble");
+            document.getElementById("giftHint").classList.remove("hidden");
+            document.getElementById("birthdayReveal").classList.add("hidden");
+            document.getElementById("birthdayReveal").classList.remove("flex");
+            goToStage(1);
+        }
+
+        // Stage 2: Buka Kado & Petasan
+        let giftOpened = false;
+        function openGift() {
+            if (giftOpened) return;
+            giftOpened = true;
+            playMusic();
+
+            const box = document.getElementById("giftBox");
+            box.classList.remove("gift-wobble");
+            box.classList.add("opened");
+            document.getElementById("giftHint").classList.add("hidden");
+
+            const cx = window.innerWidth / 2;
+            const cy = window.innerHeight / 2;
+            launchFireworkBurst(cx, cy - 40);
+            setTimeout(() => launchFireworkBurst(cx - 120, cy - 90), 250);
+            setTimeout(() => launchFireworkBurst(cx + 120, cy - 80), 500);
+            setTimeout(() => launchFireworkBurst(cx, cy - 130), 800);
+
+            setTimeout(() => {
+                const reveal = document.getElementById("birthdayReveal");
+                reveal.classList.remove("hidden");
+                reveal.classList.add("flex");
+            }, 450);
+        }
+
+        /* =========================================================
+           6. ANIMASI MESIN KETIK LEMBUT / TYPEWRITER (STAGE 3)
+           ========================================================= */
+        let currentMsgIndex = 0;
+        let typingTimeout = null;
+        let isTyping = false;
+        let currentFullText = "";
+
+        function renderMessageDots() {
+            const dotsEl = document.getElementById("msgDots");
+            dotsEl.innerHTML = CONFIG.messages.map((_, idx) => `
+                <span class="h-2 rounded-full transition-all duration-300 ${idx === currentMsgIndex ? 'w-6' : 'w-2 opacity-35'}"
+                    style="background: var(--accent);"></span>
+            `).join("");
+
+            const nextBtn = document.getElementById("nextMsgBtn");
+            nextBtn.style.display = currentMsgIndex < CONFIG.messages.length - 1 ? "inline-flex" : "none";
+        }
+
+        function typeMessage(finalText) {
+            const el = document.getElementById("typewriterText");
+            const cursor = document.getElementById("typewriterCursor");
+            const skipBtn = document.getElementById("skipTypingBtn");
+            if (typingTimeout) clearTimeout(typingTimeout);
+
+            currentFullText = finalText;
+            el.textContent = "";
+            cursor.style.display = "inline-block";
+            skipBtn.style.visibility = "visible";
+            isTyping = true;
+
+            let i = 0;
+            function step() {
+                if (i < finalText.length) {
+                    const ch = finalText.charAt(i);
+                    el.textContent += ch;
+                    i++;
+
+                    let delay = 42;
+                    if (ch === "," || ch === "—") delay = 180;
+                    else if (ch === "." || ch === "!" || ch === "?") delay = 280;
+
+                    typingTimeout = setTimeout(step, delay);
+                } else {
+                    isTyping = false;
+                    skipBtn.style.visibility = "hidden";
+                }
+            }
+            step();
+        }
+
+        function skipTyping() {
+            if (!isTyping) return;
+            if (typingTimeout) clearTimeout(typingTimeout);
+            document.getElementById("typewriterText").textContent = currentFullText;
+            document.getElementById("skipTypingBtn").style.visibility = "hidden";
+            isTyping = false;
+        }
+
+        function nextRomanticMessage() {
+            if (currentMsgIndex < CONFIG.messages.length - 1) {
+                currentMsgIndex++;
+                renderMessageDots();
+                typeMessage(CONFIG.messages[currentMsgIndex]);
+            }
+        }
+
+        /* =========================================================
+           7. CANVAS ANIMASI BUNGA TUMBUH DARI BAWAH & MEKAR KE ATAS
+           ========================================================= */
+        const fCanvas = document.getElementById("flowerCanvas");
+        const fCtx = fCanvas.getContext("2d");
+        let flowers = [];
+        let sparkles = [];
+
+        function resizeCanvases() {
+            fCanvas.width = window.innerWidth;
+            fCanvas.height = window.innerHeight;
+            fwCanvas.width = window.innerWidth;
+            fwCanvas.height = window.innerHeight;
+        }
+
+        class Flower {
+            constructor() {
+                this.reset(true);
+            }
+            reset(initial = false) {
+                const palette = flowerPalettes[currentTheme][isLightMode ? "light" : "dark"];
+                this.x = Math.random() * fCanvas.width;
+                this.maxHeight = (0.28 + Math.random() * 0.45) * fCanvas.height;
+                this.growth = initial ? Math.random() * 0.9 : 0;
+                this.growSpeed = 0.0025 + Math.random() * 0.003;
+                this.bloom = initial ? Math.random() * 0.8 : 0;
+                this.bloomSpeed = 0.008 + Math.random() * 0.008;
+                this.petals = 5 + Math.floor(Math.random() * 3);
+                this.radius = 14 + Math.random() * 18;
+                this.color = palette[Math.floor(Math.random() * palette.length)];
+                this.swayOffset = Math.random() * Math.PI * 2;
+                this.swayAmp = 10 + Math.random() * 18;
+                this.rotation = Math.random() * Math.PI * 2;
+            }
+            update(time) {
+                if (this.growth < 1) {
+                    this.growth = Math.min(1, this.growth + this.growSpeed);
+                } else if (this.bloom < 1) {
+                    this.bloom = Math.min(1, this.bloom + this.bloomSpeed);
+                } else {
+                    if (Math.random() < 0.0005) this.reset(false);
+                }
+
+                this.tipX = this.x + Math.sin(time * 0.0009 + this.swayOffset) * this.swayAmp * this.growth;
+                this.tipY = fCanvas.height - this.maxHeight * this.growth;
+            }
+            draw() {
+                const startY = fCanvas.height + 10;
+                const cpX = this.x + (this.tipX - this.x) * 0.45;
+                const cpY = startY - (startY - this.tipY) * 0.5;
+
+                // Batang bunga
+                fCtx.beginPath();
+                fCtx.moveTo(this.x, startY);
+                fCtx.quadraticCurveTo(cpX, cpY, this.tipX, this.tipY);
+                fCtx.strokeStyle = flowerPalettes[currentTheme].stem;
+                fCtx.globalAlpha = 0.55;
+                fCtx.lineWidth = 2.4;
+                fCtx.stroke();
+
+                // Daun kecil di tengah batang
+                if (this.growth > 0.45) {
+                    const lx = (this.x + this.tipX) * 0.5;
+                    const ly = (startY + this.tipY) * 0.52;
+                    fCtx.save();
+                    fCtx.translate(lx, ly);
+                    fCtx.rotate(-0.6);
+                    fCtx.fillStyle = flowerPalettes[currentTheme].stem;
+                    fCtx.globalAlpha = 0.4;
+                    fCtx.beginPath();
+                    fCtx.ellipse(10, 0, 12, 5, 0, 0, Math.PI * 2);
+                    fCtx.fill();
+                    fCtx.restore();
+                }
+
+                // Kelopak bunga yang mekar
+                const scale = 0.15 + this.bloom * 0.85;
+                fCtx.save();
+                fCtx.translate(this.tipX, this.tipY);
+                fCtx.rotate(this.rotation);
+                fCtx.globalAlpha = 0.85;
+
+                for (let i = 0; i < this.petals; i++) {
+                    const angle = (i * Math.PI * 2) / this.petals;
+                    fCtx.save();
+                    fCtx.rotate(angle);
+                    fCtx.fillStyle = this.color;
+                    fCtx.beginPath();
+                    fCtx.ellipse(0, -this.radius * 0.65 * scale, this.radius * 0.45 * scale, this.radius * 0.72 * scale, 0, 0, Math.PI * 2);
+                    fCtx.fill();
+                    fCtx.restore();
+                }
+
+                // Tengah bunga
+                fCtx.fillStyle = flowerPalettes[currentTheme].center;
+                fCtx.beginPath();
+                fCtx.arc(0, 0, this.radius * 0.28 * scale, 0, Math.PI * 2);
+                fCtx.fill();
+                fCtx.restore();
+                fCtx.globalAlpha = 1;
+            }
+        }
+
+        function updateFlowerColors() {
+            const palette = flowerPalettes[currentTheme][isLightMode ? "light" : "dark"];
+            flowers.forEach(f => {
+                f.color = palette[Math.floor(Math.random() * palette.length)];
+            });
+        }
+
+        function initFlowers() {
+            flowers = [];
+            const count = Math.min(20, Math.max(10, Math.floor(window.innerWidth / 75)));
+            for (let i = 0; i < count; i++) {
+                flowers.push(new Flower());
+            }
+
+            sparkles = [];
+            for (let i = 0; i < 36; i++) {
+                sparkles.push({
+                    x: Math.random() * fCanvas.width,
+                    y: Math.random() * fCanvas.height,
+                    r: 1 + Math.random() * 2.2,
+                    vy: 0.25 + Math.random() * 0.45,
+                    vx: (Math.random() - 0.5) * 0.3,
+                    alpha: 0.25 + Math.random() * 0.55
+                });
+            }
+        }
+
+        /* =========================================================
+           8. CANVAS PETASAN / FIREWORKS
+           ========================================================= */
+        const fwCanvas = document.getElementById("fireworkCanvas");
+        const fwCtx = fwCanvas.getContext("2d");
+        let particles = [];
+
+        function launchFireworkBurst(x, y) {
+            const palette = flowerPalettes[currentTheme][isLightMode ? "light" : "dark"];
+            const colors = [...palette, "#fde047", "#ffffff"];
+            const count = 48;
+
+            for (let i = 0; i < count; i++) {
+                const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
+                const speed = 2 + Math.random() * 5.2;
+                particles.push({
+                    x,
+                    y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    life: 1,
+                    decay: 0.012 + Math.random() * 0.015,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    size: 2.2 + Math.random() * 2.5
+                });
+            }
+        }
+
+        function animate(time) {
+            fCtx.clearRect(0, 0, fCanvas.width, fCanvas.height);
+            flowers.forEach(f => {
+                f.update(time);
+                f.draw();
+            });
+
+            sparkles.forEach(s => {
+                s.y -= s.vy;
+                s.x += s.vx;
+                if (s.y < -10) {
+                    s.y = fCanvas.height + 10;
+                    s.x = Math.random() * fCanvas.width;
+                }
+                fCtx.fillStyle = isLightMode ? "rgba(255,255,255,0.85)" : "rgba(254, 240, 138, 0.7)";
+                fCtx.globalAlpha = s.alpha;
+                fCtx.beginPath();
+                fCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                fCtx.fill();
+            });
+            fCtx.globalAlpha = 1;
+
+            fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.06;
+                p.life -= p.decay;
+
+                if (p.life <= 0) {
+                    particles.splice(i, 1);
+                    continue;
+                }
+                fwCtx.globalAlpha = p.life;
+                fwCtx.fillStyle = p.color;
+                fwCtx.beginPath();
+                fwCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                fwCtx.fill();
+            }
+            fwCtx.globalAlpha = 1;
+
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener("resize", () => {
+            resizeCanvases();
+            initFlowers();
+        });
+
+        window.addEventListener("DOMContentLoaded", () => {
+            resizeCanvases();
+            initFlowers();
+            setTheme("pink");
+            requestAnimationFrame(animate);
+        });
+    </script>
+</body>
+</html>
